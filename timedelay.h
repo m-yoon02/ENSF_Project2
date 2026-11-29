@@ -13,15 +13,10 @@
 
 
 #define LED1 LATBbits.LATB9   
-#define LED2 LATBbits.LATA6
+#define LED2 LATAbits.LATA6
 
 // for CN ISR in IO.c
-#define DEBOUNCE_START() 
-  do { 
-    TMR3 = 0; 
-    IFS0bits.T3IF = 0; 
-    T3CONbits.TON = 1; 
-    } while (0)
+#define DEBOUNCE_START() do { TMR3 = 0; IFS0bits.T3IF = 0; T3CONbits.TON = 1; } while (0) 
 
 // Variables shared with main.c, IO.c, ADC.c 
 extern volatile uint8_t  tick_flag;      // set every 100 ms -> read ADC, send UART 
@@ -42,7 +37,7 @@ void blink_stop(void);
 void pwm_set(uint8_t led, uint8_t percent);  // led: 1 = LED1, 2 = LED2, percent 0-100 
 void pwm_stop(void);
 void timer_task(void);
-void timer_press_timer_start(void); // called when pb1 is pressed and after debouncing
+void press_timer_start(void); // called when pb1 is pressed and after debouncing
 void press_timer_stop(void);         // called when pb1 is released. to keep track on how long the button has been pressed. 
 
 #endif
