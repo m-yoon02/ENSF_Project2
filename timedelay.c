@@ -27,8 +27,8 @@ static uint8_t           press_started_t1 = 0;  // check if timre 1 is on
 
 void timer_init(void)
 {
-    TRISBbits.TRISB8 = 0;  LED1 = 0;
-    TRISBbits.TRISB9 = 0;  LED2 = 0;
+    TRISBbits.TRISB9 = 0;  LED1 = 0;
+    TRISAbits.TRISA6 = 0;  LED2 = 0;
 
     // Timer1: 100 ms tick, 1:64 prescale -> 4 MHz/64 = 62500 Hz 
     T1CON = 0;
